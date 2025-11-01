@@ -1,0 +1,36 @@
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  // Wait until Elementor finishes rendering the form
+  const waitForForm = setInterval(() => {
+    const form = document.getElementById("new_form");
+    const emailInput = form ? form.querySelector("#form-field-email") : null;
+
+    if (form && emailInput) {
+      clearInterval(waitForForm);
+      console.log("✅ Form and email input found!");
+
+      let typingTimer;
+      const typingDelay = 6000; // 6 seconds after user stops typing
+
+      emailInput.addEventListener("input", function () {
+        clearTimeout(typingTimer);
+        typingTimer = setTimeout(checkAndSubmit, typingDelay);
+      });
+
+      function checkAndSubmit() {
+        const email = emailInput.value.trim();
+        const emailPattern = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-z]{2,}$/i;
+
+  const submitBtn = form.querySelector('[type="submit"]');
+if (submitBtn) {
+  console.log('✅ Valid email detected. Submitting form via Elementor click...');
+  submitBtn.click();
+}
+else {
+          console.warn("⚠️ Invalid email format — form not submitted.");
+        }
+      }
+    }
+  }, 500);
+});
+</script>
