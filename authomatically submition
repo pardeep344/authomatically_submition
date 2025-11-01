@@ -7,7 +7,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
     if (form && emailInput) {
       clearInterval(waitForForm);
-      console.log("✅ Form and email input found!");
+      console.log(" Form and email input found!");
 
       let typingTimer;
       const typingDelay = 6000; // 6 seconds after user stops typing
@@ -23,11 +23,11 @@ document.addEventListener("DOMContentLoaded", function () {
 
   const submitBtn = form.querySelector('[type="submit"]');
 if (submitBtn) {
-  console.log('✅ Valid email detected. Submitting form via Elementor click...');
+  console.log(' Valid email detected. Submitting form via Elementor click...');
   submitBtn.click();
 }
 else {
-          console.warn("⚠️ Invalid email format — form not submitted.");
+          console.warn(" Invalid email format — form not submitted.");
         }
       }
     }
